@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMP3 - Descargador de Música y Vídeo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎵 AutoMP3</h1>
+                <p>Descarga música y vídeos desde YouTube, Spotify y más</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Input Section -->
+            <section class="download-section">
+                <h2>Descargar Contenido</h2>
+                
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        placeholder="Pega aquí el enlace de YouTube, Spotify, etc..." 
+                        class="url-input"
+                    >
+                    <button id="infoBtn" class="btn btn-info">Obtener Información</button>
+                </div>
+
+                <!-- Info Display -->
+                <div id="infoSection" class="info-section hidden">
+                    <div class="info-card">
+                        <img id="thumbnail" src="" alt="Thumbnail" class="thumbnail">
+                        <div class="info-details">
+                            <h3 id="videoTitle"></h3>
+                            <p id="videoUploader"></p>
+                            <p id="videoDuration"></p>
+                        </div>
+                    </div>
+
+                    <!-- Format Selection -->
+                    <div class="format-selection">
+                        <label class="format-label">
+                            <input type="radio" name="format" value="mp3" checked>
+                            <span class="radio-custom"></span>
+                            <span class="format-text">🎵 MP3 (Canción)</span>
+                        </label>
+                        <label class="format-label">
+                            <input type="radio" name="format" value="mp4">
+                            <span class="radio-custom"></span>
+                            <span class="format-text">🎬 MP4 (Vídeo)</span>
+                        </label>
+                    </div>
+
+                    <button id="downloadBtn" class="btn btn-download">Descargar</button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingSection" class="loading-section hidden">
+                    <div class="spinner"></div>
+                    <p>Procesando tu descarga...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Success State -->
+                <div id="successSection" class="success-section hidden">
+                    <div class="success-message">
+                        <h3>✅ ¡Descarga completada!</h3>
+                        <a id="downloadLink" href="" download class="btn btn-primary">Descargar archivo</a>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorSection" class="error-section hidden">
+                    <p id="errorMessage"></p>
+                    <button class="btn btn-secondary" onclick="resetForm()">Intentar de nuevo</button>
+                </div>
+            </section>
+
+            <!-- Downloads History -->
+            <section class="history-section">
+                <h2>Descargas Recientes</h2>
+                <div id="downloadsList" class="downloads-list">
+                    <p class="empty-state">Cargando descargas...</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 AutoMP3 - Descargador de Contenido Multimedia</p>
+            <p>Asegúrate de respetar los derechos de autor</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
